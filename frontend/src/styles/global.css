@@ -251,3 +251,31 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* 年度审阅发布 / 公众页面 */
+.publication-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .publication-layout { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.panel h3 { margin: 0 0 10px; font-size: 18px; }
+.panel h4 { margin: 16px 0 6px; font-size: 14px; color: var(--muted); }
+.detail-grid { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 13px; }
+.detail-grid dt { color: var(--muted); }
+.detail-grid dd { margin: 0; }
+.snapshot { background: #f4f7f2; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+.notice-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
+.notice { padding: 8px 12px; border-radius: 8px; font-size: 13px; background: #eef3ec; border: 1px solid var(--border); }
+.notice-ok { background: #e6f4ea; border-color: #b7d8c2; }
+.notice-error { background: #fdecec; border-color: #f2c0c0; color: #8a1c1c; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); }
+.badge-done { background: #e6f4ea; border-color: #b7d8c2; }
+.badge-legacy { background: #f5efe3; border-color: #dcc9a6; }
+.badge-warn { background: #fdf0e1; border-color: #eccb9a; }
+.badge-idle { background: #eef1f4; }
+.muted { color: var(--muted); font-size: 12px; }
+.cite-form { display: flex; gap: 6px; }
+.cite-form input { border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font: inherit; min-width: 8em; }
+.report-list { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.report-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #eef1ec; padding-bottom: 8px; }
+.report-link { color: var(--brand); text-decoration: none; font-size: 14px; }
+.findings p { margin: 0 0 8px; line-height: 1.7; }
+.css-placeholder { display: none; }

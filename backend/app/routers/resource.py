@@ -8,6 +8,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 
+from app.routers import publication
 from app.schemas import ActionPayload, ActionResult, EntryPayload, PageResult
 from app.services import service_for
 
@@ -19,6 +20,19 @@ def require_service(module: str):
     if service is None:
         raise HTTPException(status_code=404, detail=f"未知业务模块：{module}")
     return service
+
+
+@router.get("/annual_review_receipt", response_model=PageResult[dict])
+def list_annual_review_receipts(
+    page: int = Query(default=1, ge=1),
+    size: int = Query(default=20, ge=1, le=200),
+) -> PageResult[dict]:
+    """年度审阅发布回执清单：供编制人与宣教编辑核对可引用凭据。
+
+    固定路径必须先于 /{module} 注册，否则会被动态路径抢先匹配。
+    """
+    items, total = publication.list_receipts_entries(page=page, size=size)
+    return PageResult(items=items, total=total, page=page, size=size)
 
 
 @router.get("/{module}", response_model=PageResult[dict])

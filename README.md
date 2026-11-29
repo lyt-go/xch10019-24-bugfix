@@ -75,3 +75,14 @@ npm run dev
 - 各模块的校验和状态流转位于对应的服务文件中。
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。
+
+## 年度审阅发布
+
+年度总结按 **编制中 → 已提交 → 已审核 → 已发布** 顺序流转，跳级动作会被拒绝并在回执里指出缺少的审阅操作。
+
+- `POST /api/annual_summary/{id}/actions {"action":"发布报告"}` 在同一个 SQLite 事务里写入报告发布状态和一条年度审阅发布回执，只暴露已审稿的快照字段；审阅后另行登记的待核发现留在内部，不会混入公众内容。
+- 回执清单 `GET /api/annual_review_receipt`（前端“年度审阅发布”页 `/annual_summary/publication`），每份回执带 `回执号`、`报告审阅号`、实际 `引用次数` 和对外可见性，可与报告状态、公众内容逐项核对。
+- 公众页 `GET /api/public/reports`、`GET /api/public/reports/{回执号}`（前端 `/public-reports`）只展示已正式发布并持有有效回执的报告；未发布的年度稿返回 404。
+- 已发布但没有新回执的历史报告：`GET /api/annual_summary/{id}` 返回 `发布状态=历史发布`、`历史发布=true`、`可引用=false`，仍按原报告查阅。
+- 宣教编辑先在工作台 `POST /api/public_education/{id}/receipt` 核对年度和报告编号并挂接回执，再 `发布资料`；无回执或报告编号不一致会被拒绝。
+- 引用提交 `POST /api/public/reports/{回执号}/citations` 幂等：同一资料重复提交返回同一引用凭据和实际引用数，不会重复计数。发布状态写入后、回执写入前服务中断时，恢复后报告显示 `待补发回执` 且公众不可见，重新执行「发布报告」补齐凭据即可；引用在途的资料会显示 `引用中`，可在工作台继续提交。

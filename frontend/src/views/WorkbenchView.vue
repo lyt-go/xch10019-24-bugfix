@@ -6,6 +6,22 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <RouterLink
+          v-if="meta.key === 'annual_summary'"
+          class="btn primary"
+          data-testid="open-publication"
+          to="/annual_summary/publication"
+        >
+          年度审阅发布
+        </RouterLink>
+        <RouterLink
+          v-if="meta.key === 'public_education'"
+          class="btn primary"
+          data-testid="open-public"
+          to="/public-reports"
+        >
+          公众年度页面
+        </RouterLink>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -51,11 +67,12 @@
           <td>{{ row.status }}</td>
           <td class="row-actions">
             <button
-              v-for="action in meta.actions"
+              v-for="action in actionsFor(row)"
               :key="action"
               class="link"
               type="button"
               :data-testid="`action-${row.id}-${action}`"
+              :data-enabled="String(isEnabled(row, action))"
               @click="runAction(action, row)"
             >
               {{ action }}
@@ -142,6 +159,17 @@ async function exportRows() {
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '导出失败'
   }
+}
+
+function actionsFor(row: EntryRow): string[] {
+  // 动作保持可见：跳级点击由服务端拒绝并返回缺少的审阅操作，页脚直接显示原因。
+  return meta.actions
+}
+
+function isEnabled(row: EntryRow, action: string): boolean {
+  if (!meta.transitions) return true
+  const allowed = meta.transitions[String(row.status)] ?? []
+  return allowed.includes(action)
 }
 
 function openCreate() {

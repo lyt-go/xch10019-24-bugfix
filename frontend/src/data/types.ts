@@ -8,6 +8,11 @@ export type EntryRow = {
   [field: string]: string | number | boolean
 }
 
+export type Notice = {
+  kind: 'ok' | 'error' | 'info'
+  text: string
+}
+
 export type ModuleMeta = {
   key: string
   name: string
@@ -18,6 +23,7 @@ export type ModuleMeta = {
   actions: string[]
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
+  transitions?: Record<string, string[]>
   metrics: string[]
 }
 
